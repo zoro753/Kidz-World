@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Kidz World | Kids Shopping</title>
+    <meta
+      name="description"
+      content="Kidz World is a vibrant shopping website for kids. Fun, colorful, and fully responsive!"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#">
+          <span class="brand__dot">●</span>
+          <span class="brand__text">Kidz World</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+
+        <nav class="nav" id="primary-navigation">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="#shop">Shop</a></li>
+            <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#contact">Contact</a></li>
+            <li>
+              <button
+                class="nav__link nav__cart"
+                type="button"
+                data-action="toggle-cart"
+                aria-controls="cart-drawer"
+                aria-expanded="false"
+              >
+                Cart
+                <span class="cart-count" id="cart-count" aria-live="polite"
+                  >0</span
+                >
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              Welcome to <span class="accent">Kidz World</span>
+            </h1>
+            <p class="hero__subtitle">
+              Fun, colorful, and kid-approved shopping. Explore toys, books,
+              games, and more!
+            </p>
+            <a href="#shop" class="btn btn--primary">Shop Now</a>
+          </div>
+          <picture class="hero__media">
+            <img
+              src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?q=80&w=1200&auto=format&fit=crop"
+              alt="Happy kids playing with colorful toys"
+              width="1200"
+              height="900"
+              loading="eager"
+            />
+          </picture>
+        </div>
+      </section>
+
+      <section id="shop" class="section">
+        <div class="container">
+          <header class="section__header">
+            <h2 class="section__title">New Arrivals</h2>
+            <p class="section__subtitle">
+              Explore curated toys, books, and games. Use the filters to find
+              a perfect match.
+            </p>
+          </header>
+
+          <form class="filters" id="product-filters" aria-label="Filter products">
+            <div class="filters__group">
+              <label class="filters__label" for="filter-search">Search</label>
+              <input
+                class="filters__input"
+                type="search"
+                id="filter-search"
+                name="search"
+                placeholder="Search by name or tag"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filters__group">
+              <label class="filters__label" for="filter-category">Category</label>
+              <select class="filters__input" id="filter-category" name="category">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+
+            <div class="filters__group">
+              <label class="filters__label" for="filter-age">Age range</label>
+              <select class="filters__input" id="filter-age" name="age">
+                <option value="all">All ages</option>
+              </select>
+            </div>
+
+            <div class="filters__group filters__group--range">
+              <label class="filters__label" for="filter-price">
+                Max price:
+                <span class="filters__value" id="filter-price-value">$0.00</span>
+              </label>
+              <input
+                class="filters__input"
+                type="range"
+                id="filter-price"
+                name="price"
+                min="0"
+                value="0"
+                step="1"
+              />
+            </div>
+
+            <div class="filters__group">
+              <label class="filters__label" for="filter-sort">Sort by</label>
+              <select class="filters__input" id="filter-sort" name="sort">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price (low to high)</option>
+                <option value="price-desc">Price (high to low)</option>
+                <option value="rating-desc">Top rated</option>
+              </select>
+            </div>
+
+            <div class="filters__actions">
+              <button class="btn btn--ghost filters__reset" type="reset">
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <p class="products__meta" id="products-meta" aria-live="polite"></p>
+
+          <div class="products" id="products-grid" role="list"></div>
+          <p class="products__empty" id="products-empty" hidden>
+            No results match your filters yet. Try a different search term or
+            expand the price range.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="section section--alt">
+        <div class="container about">
+          <div class="about__content">
+            <h2 class="section__title">About Kidz World</h2>
+            <p class="section__text">
+              Kidz World is your one-stop shop for fun and learning. We hand-pick
+              products that spark creativity and curiosity. Built with responsive
+              design for smooth browsing on any device.
+            </p>
+            <ul class="about__list">
+              <li>Curated catalog vetted by educators and parents</li>
+              <li>Responsive storefront with accessibility-first design</li>
+              <li>Eco-friendly packaging and carbon-neutral shipping</li>
+            </ul>
+          </div>
+          <aside class="about__aside">
+            <h3 class="about__title">Why families choose us</h3>
+            <dl class="about__stats">
+              <div>
+                <dt>4.8/5</dt>
+                <dd>Average product rating</dd>
+              </div>
+              <div>
+                <dt>2-5 days</dt>
+                <dd>Delivery across the US</dd>
+              </div>
+              <div>
+                <dt>100%</dt>
+                <dd>Kid-safe materials</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container contact">
+          <div class="contact__intro">
+            <h2 class="section__title">Contact</h2>
+            <p class="section__text">
+              Questions about an order or product? Drop us a note and our kids
+              experience team will reply within one business day.
+            </p>
+            <ul class="contact__list">
+              <li>Email: <a href="mailto:hello@kidzworld.example">hello@kidzworld.example</a></li>
+              <li>Phone: <a href="tel:+18005551212">(800) 555-1212</a></li>
+              <li>Live chat: Weekdays 9am – 6pm ET</li>
+            </ul>
+          </div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="contact-name">Full name</label>
+              <input
+                class="contact-form__input"
+                type="text"
+                id="contact-name"
+                name="name"
+                autocomplete="name"
+                data-validate="name"
+                required
+              />
+              <small class="contact-form__error" data-error-for="contact-name"></small>
+            </div>
+
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="contact-email">Email</label>
+              <input
+                class="contact-form__input"
+                type="email"
+                id="contact-email"
+                name="email"
+                autocomplete="email"
+                data-validate="email"
+                required
+              />
+              <small class="contact-form__error" data-error-for="contact-email"></small>
+            </div>
+
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="contact-topic">Topic</label>
+              <select
+                class="contact-form__input"
+                id="contact-topic"
+                name="topic"
+                data-validate="topic"
+                required
+              >
+                <option value="">Select a topic</option>
+                <option value="order">Existing order</option>
+                <option value="product">Product question</option>
+                <option value="partnership">Partnership</option>
+                <option value="other">Other</option>
+              </select>
+              <small class="contact-form__error" data-error-for="contact-topic"></small>
+            </div>
+
+            <div class="contact-form__group contact-form__group--textarea">
+              <label class="contact-form__label" for="contact-message">How can we help?</label>
+              <textarea
+                class="contact-form__input"
+                id="contact-message"
+                name="message"
+                rows="5"
+                data-validate="message"
+                required
+              ></textarea>
+              <small class="contact-form__error" data-error-for="contact-message"></small>
+            </div>
+
+            <div class="contact-form__actions">
+              <button class="btn btn--primary" type="submit">Send message</button>
+            </div>
+            <p
+              class="contact-form__success"
+              id="contact-success"
+              role="status"
+              aria-live="polite"
+              hidden
+            >
+              Message sent! We will be in touch shortly.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay" hidden></div>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="cart-title"
+    >
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title" id="cart-title">Your cart</h2>
+        <button
+          class="cart-drawer__close"
+          type="button"
+          data-action="close-cart"
+          aria-label="Close cart"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="cart-drawer__body">
+        <ul class="cart-drawer__list" id="cart-items" aria-live="polite"></ul>
+        <p class="cart-drawer__empty" id="cart-empty">Your cart is empty.</p>
+      </div>
+      <footer class="cart-drawer__footer">
+        <div class="cart-drawer__total">
+          <span>Total</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+        <button class="btn btn--primary cart-drawer__checkout" type="button" data-action="checkout">
+          Checkout
+        </button>
+      </footer>
+    </aside>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Kidz World • Made with ❤️</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
